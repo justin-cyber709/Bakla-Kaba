@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Question ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffc0cb, #ff69b4);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 380px;
+}
+
+h1 { color: #ff1493; }
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    background: #ff1493;
+    color: white;
+    font-weight: bold;
+}
+
+.no {
+    background: #777;
+}
+
+.hidden { display: none; }
+
+#final {
+    color: #ff1493;
+    font-size: 23px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="question1">
+        <h1>Bakla ka ba? 😏</h1>
+        <p>Be honest ha!</p>
+
+        <div class="buttons">
+            <button onclick="nextQuestion()">Oo ❤️</button>
+            <button class="no" onclick="moveButton(this)">Hindi</button>
+        </div>
+    </div>
+
+    <div id="question2" class="hidden">
+        <h1>Kailan pa? 😭</h1>
+        <p>Huwag kang mahiya HAHAHA!</p>
+
+        <div class="buttons">
+            <button onclick="finish()">Matagal na ❤️</button>
+            <button class="no" onclick="moveButton(this)">
+                Hindi talaga ako bakla
+            </button>
+        </div>
+    </div>
+
+    <div id="final" class="hidden">
+        HAHAHA! AMINADO NA! 😭❤️
+        <p>BAKLA KA NGA! 😭🏳️‍🌈</p>
+    </div>
+
+</div>
+
+<script>
+function moveButton(button) {
+    button.style.position = "fixed";
+
+    const maxX = window.innerWidth - button.offsetWidth;
+    const maxY = window.innerHeight - button.offsetHeight;
+
+    button.style.left = Math.random() * maxX + "px";
+    button.style.top = Math.random() * maxY + "px";
+}
+
+function nextQuestion() {
+    document.getElementById("question1").classList.add("hidden");
+    document.getElementById("question2").classList.remove("hidden");
+}
+
+function finish() {
+    document.getElementById("question2").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
